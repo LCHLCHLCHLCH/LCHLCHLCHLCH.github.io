@@ -1,12 +1,12 @@
 ---
-title: 芙蓉女儿诔·宋词十九阕
+title: 芙蓉女儿十九词
 date: 2026-12-26 16:15:00
 updated: 2026-12-26 16:15:00
 tags: [文学, 宋词, 红楼梦, 古典]
 verse_credit: GPT6.3Astra
 ---
 
-# 芙蓉女儿诔·宋词十九阕
+# 芙蓉女儿十九词
 
 ——依曹雪芹《芙蓉女儿诔》原意次第重谱
 
@@ -20,17 +20,13 @@ verse_credit: GPT6.3Astra
 #fr .dedication {margin:1.65em 0 1.35em;font-style:italic}
 #fr section {margin:1.25em 0;scroll-margin-top:48px}
 #fr h2 {font-size:1.14em;margin:0 0 .45em;scroll-margin-top:48px}
-#fr .passage {cursor:pointer;padding:3px 8px;margin:0 -8px;transition:background-color 110ms}
+#fr .passage {cursor:pointer;padding:3px 8px;margin:0 -8px}
 #fr .original {color:#283953}
 #fr .passage[aria-pressed=true] .verse,#fr .passage[aria-pressed=false] .original,
-#fr.full section:has([aria-pressed=true]) h2,#fr.full .dedication {display:none}
+#fr section:has(.passage[aria-pressed=true]) h2 {display:none}
 #fr.full section {margin:.45em 0}
 #fr.full .original {text-indent:2em}
 #fr [role=button]:focus-visible,#fr button:focus-visible {outline:1px dotted #143977}
-@media (hover:hover) {
-  #fr button:hover {text-decoration:underline}
-  #fr .passage:hover {background:#e6effb;box-shadow:inset 2px 0 #7fa4d2}
-}
 @media (prefers-reduced-motion:no-preference) {
   #fr .passage p {animation:fr-show 130ms ease-out}
   @keyframes fr-show {from {opacity:.68} to {opacity:1}}
@@ -38,16 +34,21 @@ verse_credit: GPT6.3Astra
 </style>
 <div id="fr">
 <div class="credits">
-  <button type="button" aria-pressed="true" title="通读十九阕">新词：GPT6.3Astra 创作</button>
-  <button type="button" aria-pressed="false" title="通读《芙蓉女儿诔》">原诔：曹雪芹</button>
+  <button type="button" aria-pressed="true">新词：GPT6.3Astra 创作</button>
+  <button type="button" aria-pressed="false">原诔：曹雪芹</button>
 </div>
-<p class="dedication">太平年，蓉桂月，无可奈何日。怡红院浊玉，谨以此十九阕词，致祭于白帝宫中抚司秋艳芙蓉女儿晴雯之前。</p>
+<section>
+<div class="passage" role="button" tabindex="0" aria-pressed="false">
+  <p class="dedication verse">太平年，蓉桂月，无可奈何日。怡红院浊玉，谨以此十九阕词，致祭于白帝宫中抚司秋艳芙蓉女儿晴雯之前。</p>
+  <p class="original">维太平不易之元，蓉桂竞芳之月，无可奈何之日，怡红院浊玉，</p>
+</div>
+</section>
 
 <section>
 <h2 id="一、浣溪沙·奠芙蓉">一、浣溪沙·奠芙蓉</h2>
 <div class="passage" role="button" tabindex="0" aria-pressed="false">
   <div class="verse"><p>一幅冰绡百蕊香。煎茶新汲沁芳塘。小瓯枫露泛鹅黄。</p><p>白帝宫中司艳客，怡红院里断肠郎。中间只隔一枝霜。</p></div>
-  <p class="original">维太平不易之元，蓉桂竞芳之月，无可奈何之日，怡红院浊玉，谨以群花之蕊，冰鲛之縠，沁芳之泉，枫露之茗，四者虽微，聊以达诚申信，乃致祭于白帝宫中抚司秋艳芙蓉女儿之前曰：</p>
+  <p class="original">谨以群花之蕊，冰鲛之縠，沁芳之泉，枫露之茗，四者虽微，聊以达诚申信，乃致祭于白帝宫中抚司秋艳芙蓉女儿之前曰：</p>
 </div>
 </section>
 
@@ -202,7 +203,6 @@ verse_credit: GPT6.3Astra
   const [verse, original] = book.querySelectorAll('button');
   function show(part, prose) {
     part.setAttribute('aria-pressed', String(prose));
-    part.title = prose ? '点击读新词' : '点击读原诔';
   }
   function sync() {
     const count = parts.filter(p => p.getAttribute('aria-pressed') === 'true').length;
@@ -230,6 +230,7 @@ verse_credit: GPT6.3Astra
       }
     };
     const heading = part.previousElementSibling;
+    if (!heading) continue;
     heading.parentElement.id = heading.id;
     heading.removeAttribute('id');
     heading.style.cursor = 'pointer';
