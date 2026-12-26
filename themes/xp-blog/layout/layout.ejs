@@ -1,3 +1,6 @@
+<% if (page.score_url) { %>
+<%- partial('_partial/score') %>
+<% } else { %>
 <!DOCTYPE html>
 <html lang="<%= config.language %>">
 <head>
@@ -106,3 +109,5 @@
 })();
 </script>
 </html>
+
+<% } %>
