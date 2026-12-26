@@ -1,0 +1,30 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>尾声</title>
+  <style>
+    body { margin:0; background:#ece9d8; color:#153b78; font:16px Tahoma,'Microsoft YaHei',sans-serif }
+    main { display:grid; place-items:center; height:100vh; height:100dvh }
+    iframe { width:100%; height:100%; border:0 }
+  </style>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <main>请在更宽的窗口上打开</main>
+  <template><iframe title="尾声" src="/score/weisheng.html"></iframe></template>
+  <script>
+    const narrow = matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 540px) and (max-width: 1024px)');
+    const stage = document.querySelector('main');
+    const message = stage.textContent;
+    function renderScore() {
+      stage.replaceChildren(narrow.matches ? message : document.querySelector('template').content.cloneNode(true));
+    }
+    narrow.addEventListener('change', renderScore);
+    renderScore();
+  </script>
+</body>
+</html>
+
+
