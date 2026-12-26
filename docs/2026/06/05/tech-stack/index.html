@@ -83,7 +83,7 @@
     
     <div class="author-stats">
       <div class="stat-item">
-        <span class="stat-num">17</span>
+        <span class="stat-num">18</span>
         <span class="stat-label">文章</span>
       </div>
       <div class="stat-item">
@@ -348,7 +348,7 @@
 </tbody></table>
 <p>Hexo 的 <code>highlight.enable: true</code> 配合 marked 可以给代码块加语法高亮，但目前保持默认关闭状态——代码块只有银字黑底，没有彩色标记。一方面是风格统一（XP 的记事本也没有语法高亮），另一方面是减少 CSS 体积。</p>
 <hr>
-<h2 id="部署：GitHub-Pages"><a href="#部署：GitHub-Pages" class="headerlink" title="部署：GitHub Pages"></a>部署：GitHub Pages</h2><h3 id="发布流程"><a href="#发布流程" class="headerlink" title="发布流程"></a>发布流程</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm run build      <span class="comment"># hexo generate → docs/</span></span><br><span class="line">git add -A</span><br><span class="line">git commit -m <span class="string">&quot;...&quot;</span></span><br><span class="line">git push origin main</span><br></pre></td></tr></table></figure>
+<h2 id="部署：GitHub-Pages"><a href="#部署：GitHub-Pages" class="headerlink" title="部署：GitHub Pages"></a>部署：GitHub Pages</h2><h3 id="发布流程"><a href="#发布流程" class="headerlink" title="发布流程"></a>发布流程</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm run build      <span class="comment"># hexo generate → docs/</span></span><br><span class="line">git add <span class="attr">-A</span></span><br><span class="line">git commit <span class="attr">-m</span> <span class="string">&quot;...&quot;</span></span><br><span class="line">git push origin main</span><br></pre></td></tr></table></figure>
 
 <p>GitHub Pages 设置为从 <code>docs/</code> 目录提供内容，推送后约 30 秒即可在 <code>lchlchlchlch.github.io</code> 看到更新。</p>
 <h3 id="为什么是-docs-而不是-public"><a href="#为什么是-docs-而不是-public" class="headerlink" title="为什么是 docs&#x2F; 而不是 public&#x2F;"></a>为什么是 docs&#x2F; 而不是 public&#x2F;</h3><p>因为 GitHub Pages 的源目录选项只有两个：<code>/(root)</code> 和 <code>/docs</code>。不存在 <code>public/</code> 选项。所以 Hexo 配置中设 <code>public_dir: docs</code>，构建直接输出到 <code>docs/</code>，省去复制或 GitHub Actions 步骤。</p>
@@ -531,6 +531,11 @@
       
       
         <li>
+          <span class="latest-date">12-26</span>
+          <a href="/2026/12/26/furong-nineteen/">芙蓉女儿诔·宋词十九阕</a>
+        </li>
+      
+        <li>
           <span class="latest-date">11-24</span>
           <a href="/2026/11/24/hongloumeng-1944-xinchang/">“你这一片，爱我的心肠”</a>
         </li>
@@ -548,11 +553,6 @@
         <li>
           <span class="latest-date">11-23</span>
           <a href="/2026/11/23/hongloumeng-2024/">烂片里的那一帧微笑：也谈2024版《红楼梦之金玉良缘》</a>
-        </li>
-      
-        <li>
-          <span class="latest-date">11-23</span>
-          <a href="/2026/11/23/hongloumeng-1944/">“你这一片爱我的心肠”：记1944版《红楼梦》的笨拙与老辣</a>
         </li>
       
     </ul>
