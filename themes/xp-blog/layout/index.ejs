@@ -41,24 +41,6 @@
         <div class="welcome-motto">« <%= theme.author.motto %> »</div>
         <% } %>
       </div>
-
-      <!-- 右侧：最新文章 -->
-      <% if (site.posts.length > 0) { %>
-      <div class="welcome-sidebar">
-        <div class="welcome-recent">
-          <div class="welcome-recent-header">最新文章</div>
-          <ul class="welcome-recent-list">
-            <% site.posts.sort('date', -1).limit(6).each(function(post) { %>
-              <li>
-                <a href="<%= url_for(post.path) %>"><%= post.title %></a>
-                <span class="welcome-recent-date"><%= date(post.date, 'MM-DD') %></span>
-              </li>
-            <% }) %>
-          </ul>
-        </div>
-      </div>
-      <% } %>
-
     </div>
   </div>
 </div>
